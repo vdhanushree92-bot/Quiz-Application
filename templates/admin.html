@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Admin Dashboard</h1>
+    <h2>Add New Question</h2>
+
+    <form method="POST" action="{{ url_for('add_question') }}">
+        <select name="category_id" required>
+            {% for c in categories %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+
+        <input name="question" placeholder="Question" required>
+        <input name="option_a" placeholder="Option A" required>
+        <input name="option_b" placeholder="Option B" required>
+        <input name="option_c" placeholder="Option C" required>
+        <input name="option_d" placeholder="Option D" required>
+
+        <select name="correct_answer" required>
+            <option value="A">Correct answer: A</option>
+            <option value="B">Correct answer: B</option>
+            <option value="C">Correct answer: C</option>
+            <option value="D">Correct answer: D</option>
+        </select>
+
+        <button type="submit">Add Question</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Manage Questions</h2>
+    {% for q in questions %}
+    <div class="question">
+        <p><strong>{{ q.name }}:</strong> {{ q.question }}</p>
+        <form method="POST"
+              action="{{ url_for('delete_question', question_id=q.id) }}">
+            <button class="delete" type="submit">Delete Question</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

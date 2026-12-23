@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Results{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Previous Quiz Results</h1>
+    {% if results %}
+    <table>
+        <tr><th>Category</th><th>Score</th><th>Date</th></tr>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.score }} / {{ r.total }}</td>
+            <td>{{ r.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No quiz attempts yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

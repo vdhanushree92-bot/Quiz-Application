@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Welcome, {{ session.username }}!</h1>
+<p>Select a category and start your quiz.</p>
+
+<div class="grid">
+    {% for category in categories %}
+    <div class="card">
+        <h2>{{ category.name }}</h2>
+        <a class="button" href="{{ url_for('quiz', category_id=category.id) }}">
+            Start Quiz
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
