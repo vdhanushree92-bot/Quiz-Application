@@ -19,8 +19,7 @@
                 ('D', q.option_d)
             ] %}
             <label class="option">
-                <input type="radio" name="{{ q.id }}" value="{{ key }}">
-                {{ key }}. {{ option }}
+                <input type="radio" name="{{ q.id }}" value="{{ key }}" required>
             </label>
             {% endfor %}
         </div>
