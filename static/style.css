@@ -5,18 +5,20 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
     color: #1e293b;
 }
 
+/* Header */
 header {
-    background: #172554;
+    background: linear-gradient(90deg, #312e81, #6d28d9);
     color: white;
-    padding: 18px 6%;
+    padding: 20px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    box-shadow: 0 4px 12px #00000020;
 }
 
 header h2 {
@@ -27,8 +29,14 @@ nav a {
     color: white;
     text-decoration: none;
     margin: 0 10px;
+    font-weight: bold;
 }
 
+nav a:hover {
+    color: #c4b5fd;
+}
+
+/* Main content */
 main {
     width: 90%;
     max-width: 1050px;
@@ -36,44 +44,63 @@ main {
     min-height: 70vh;
 }
 
+/* Cards */
 .card {
     background: white;
-    padding: 25px;
+    padding: 28px;
     margin-bottom: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000012;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #312e8115;
+    border: 1px solid #e0e7ff;
 }
 
+.card h1 {
+    color: #4338ca;
+}
+
+/* Grid */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
 
+/* Inputs */
 input:not([type=radio]), select {
     display: block;
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     margin: 12px 0;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    outline: none;
 }
 
+input:focus, select:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 5px #7c3aed40;
+}
+
+/* Buttons */
 button, .button {
     display: inline-block;
-    background: #2563eb;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
     color: white;
     border: none;
-    border-radius: 6px;
-    padding: 12px 20px;
+    border-radius: 8px;
+    padding: 13px 22px;
     text-decoration: none;
     cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 button:hover, .button:hover {
-    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #4f46e540;
 }
 
+/* Questions */
 .question {
     border-bottom: 1px solid #e2e8f0;
     padding: 18px 0;
@@ -81,25 +108,40 @@ button:hover, .button:hover {
 
 .option {
     display: block;
-    padding: 9px;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    background: #f8fafc;
     cursor: pointer;
 }
 
+.option:hover {
+    background: #ede9fe;
+}
+
+/* Messages */
 .message {
     background: #dbeafe;
     padding: 12px;
     margin-bottom: 15px;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
+/* Results */
 .result {
     text-align: center;
 }
 
+.result h1 {
+    color: #6d28d9;
+}
+
+/* Delete button */
 .delete {
     background: #dc2626;
 }
 
+/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -107,17 +149,24 @@ table {
 
 th, td {
     padding: 12px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #e2e8f0;
     text-align: left;
 }
 
+th {
+    background: #ede9fe;
+    color: #4338ca;
+}
+
+/* Footer */
 footer {
     text-align: center;
     padding: 20px;
-    background: #172554;
+    background: #312e81;
     color: white;
 }
 
+/* Mobile responsive */
 @media (max-width: 600px) {
     header {
         gap: 15px;
@@ -134,5 +183,9 @@ footer {
 
     .card {
         padding: 16px;
+    }
+
+    table {
+        font-size: 13px;
     }
 }
