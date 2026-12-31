@@ -5,16 +5,14 @@
 {% block content %}
 
 <div class="card">
-
     <h1>My Quiz Performance</h1>
-
-    <p>Here you can view your previous quiz attempts.</p>
+    <p>Track your learning progress and previous quiz attempts.</p>
 
     {% if results %}
 
     <table>
         <tr>
-            <th>Category</th>
+            <th>Quiz Category</th>
             <th>Score</th>
             <th>Percentage</th>
             <th>Date</th>
@@ -23,9 +21,7 @@
         {% for r in results %}
         <tr>
             <td>{{ r.name }}</td>
-
             <td>{{ r.score }} / {{ r.total }}</td>
-
             <td>
                 {% if r.total > 0 %}
                     {{ "%.2f"|format(r.score * 100 / r.total) }}%
@@ -33,17 +29,13 @@
                     0%
                 {% endif %}
             </td>
-
             <td>{{ r.date }}</td>
         </tr>
         {% endfor %}
-
     </table>
 
     {% else %}
-
-    <p>No quiz attempts yet. Start your first quiz!</p>
-
+        <p>No quiz attempts yet. Start your first quiz!</p>
     {% endif %}
 
     <br>
@@ -51,7 +43,53 @@
     <a class="button" href="{{ url_for('home') }}">
         Back to Home
     </a>
+</div>
 
+{% endblock %}{% extends "base.html" %}
+
+{% block title %}My Results{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>My Quiz Performance</h1>
+    <p>Track your learning progress and previous quiz attempts.</p>
+
+    {% if results %}
+
+    <table>
+        <tr>
+            <th>Quiz Category</th>
+            <th>Score</th>
+            <th>Percentage</th>
+            <th>Date</th>
+        </tr>
+
+        {% for r in results %}
+        <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.score }} / {{ r.total }}</td>
+            <td>
+                {% if r.total > 0 %}
+                    {{ "%.2f"|format(r.score * 100 / r.total) }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </td>
+            <td>{{ r.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+        <p>No quiz attempts yet. Start your first quiz!</p>
+    {% endif %}
+
+    <br>
+
+    <a class="button" href="{{ url_for('home') }}">
+        Back to Home
+    </a>
 </div>
 
 {% endblock %}
