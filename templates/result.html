@@ -1,13 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Quiz Result{% endblock %}
+
 {% block content %}
 <div class="card result">
+
     <h1>Quiz Completed!</h1>
+
     <h2>{{ category.name }}</h2>
+
     <h1>{{ score }} / {{ total }}</h1>
+
     <p>Correct answers: {{ score }}</p>
     <p>Incorrect or unanswered: {{ total - score }}</p>
-    <p>Percentage: {{ "%.2f"|format(score * 100 / total) }}%</p>
-    <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+
+    {% set percentage = (score * 100 / total) if total > 0 else 0 %}
+
+    <h2>Percentage: {{ "%.2f"|format(percentage) }}%</h2>
+
+    {% if percentage >= 40 %}
+        <h2>Congratulations! You Passed!</h2>
+        <p>Excellent effort. Keep learning!</p>
+    {% else %}
+        <h2>Better Luck Next Time!</h2>
+        <p>Keep practising and improve your score.</p>
+    {% endif %}
+
+    <a class="button" href="{{ url_for('home') }}">
+        Back to Home
+    </a>
+
 </div>
 {% endblock %}
