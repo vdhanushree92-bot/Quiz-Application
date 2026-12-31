@@ -16,6 +16,7 @@ app.secret_key = os.environ.get(
 init_db()
 
 
+# Login required
 def login_required(function):
     @wraps(function)
     def wrapper(*args, **kwargs):
@@ -26,6 +27,7 @@ def login_required(function):
     return wrapper
 
 
+# Admin required
 def admin_required(function):
     @wraps(function)
     @login_required
@@ -37,6 +39,7 @@ def admin_required(function):
     return wrapper
 
 
+# Index
 @app.route("/")
 def index():
     if "user_id" in session:
@@ -44,6 +47,7 @@ def index():
     return redirect(url_for("login"))
 
 
+# Registration
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -72,6 +76,7 @@ def register():
     return render_template("register.html")
 
 
+# Login
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -90,19 +95,21 @@ def login():
             session["user_id"] = user["id"]
             session["username"] = user["username"]
             session["role"] = user["role"]
-            return redirect(url_for("home"))
+            return redirect(url_for("dashboard"))
 
         flash("Invalid username or password.")
 
     return render_template("login.html")
 
 
+# Logout
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("login"))
 
 
+# Home
 @app.route("/home")
 @login_required
 def home():
@@ -111,9 +118,29 @@ def home():
         "SELECT * FROM categories ORDER BY name"
     ).fetchall()
     db.close()
+
     return render_template("home.html", categories=categories)
 
 
+# User Dashboard - Vaishnavi's task
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    db = get_db()
+
+    categories = db.execute(
+        "SELECT * FROM categories ORDER BY name"
+    ).fetchall()
+
+    db.close()
+
+    return render_template(
+        "dashboard.html",
+        categories=categories
+    )
+
+
+# Quiz
 @app.route("/quiz/<int:category_id>")
 @login_required
 def quiz(category_id):
@@ -146,6 +173,7 @@ def quiz(category_id):
     )
 
 
+# Submit Quiz
 @app.route("/submit/<int:category_id>", methods=["POST"])
 @login_required
 def submit(category_id):
@@ -178,6 +206,7 @@ def submit(category_id):
         "VALUES(?,?,?,?)",
         (session["user_id"], category_id, score, len(questions))
     )
+
     db.commit()
     db.close()
 
@@ -189,10 +218,12 @@ def submit(category_id):
     )
 
 
+# Quiz History
 @app.route("/history")
 @login_required
 def history():
     db = get_db()
+
     results = db.execute("""
         SELECT results.*, categories.name
         FROM results
@@ -200,15 +231,18 @@ def history():
         WHERE user_id=?
         ORDER BY date DESC
     """, (session["user_id"],)).fetchall()
+
     db.close()
 
     return render_template("history.html", results=results)
 
 
+# Admin Dashboard
 @app.route("/admin")
 @admin_required
 def admin():
     db = get_db()
+
     categories = db.execute(
         "SELECT * FROM categories ORDER BY name"
     ).fetchall()
@@ -221,6 +255,7 @@ def admin():
     """).fetchall()
 
     db.close()
+
     return render_template(
         "admin.html",
         categories=categories,
@@ -228,6 +263,7 @@ def admin():
     )
 
 
+# Add Question
 @app.route("/admin/add", methods=["POST"])
 @admin_required
 def add_question():
@@ -248,26 +284,33 @@ def add_question():
             request.form["option_d"],
             request.form["correct_answer"]
         ))
+
         db.commit()
         flash("Question added successfully.")
+
     except Exception:
         flash("Could not add question. Check the entered details.")
+
     finally:
         db.close()
 
     return redirect(url_for("admin"))
 
 
+# Delete Question
 @app.route("/admin/delete/<int:question_id>", methods=["POST"])
 @admin_required
 def delete_question(question_id):
     db = get_db()
+
     db.execute(
         "DELETE FROM questions WHERE id=?",
         (question_id,)
     )
+
     db.commit()
     db.close()
+
     flash("Question deleted.")
     return redirect(url_for("admin"))
 

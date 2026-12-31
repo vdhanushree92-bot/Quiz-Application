@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome to Your Dashboard!</h1>
+
+    <h2>Available Quiz Categories</h2>
+
+    {% for category in categories %}
+    <div class="card">
+        <h3>{{ category.name }}</h3>
+        <a href="{{ url_for('quiz', category_id=category.id) }}">
+            <button>Start Quiz</button>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
