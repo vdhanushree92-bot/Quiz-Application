@@ -1,14 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Login{% endblock %}
+
 {% block content %}
 <div class="card">
-    <h1>Welcome Back</h1>
-    <p>Login to participate in quizzes.</p>
+    <h1>Welcome Back!</h1>
+    <p>Login to continue your quiz journey.</p>
+
     <form method="POST">
-        <input name="username" placeholder="Username" required>
-        <input type="password" name="password" placeholder="Password" required>
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Enter your username" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
+
         <button type="submit">Login</button>
     </form>
-    <p>New user? <a href="{{ url_for('register') }}">Register here</a></p>
+
+    <p>Don't have an account?
+        <a href="{{ url_for('register') }}">Register here</a>
+    </p>
 </div>
 {% endblock %}

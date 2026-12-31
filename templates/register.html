@@ -1,16 +1,30 @@
 {% extends "base.html" %}
 {% block title %}Register{% endblock %}
+
 {% block content %}
 <div class="card">
-    <h1>Create Account</h1>
+    <h1>Create Your Account</h1>
+    <p>Join us and start participating in quizzes!</p>
+
     <form method="POST">
-        <input name="username" placeholder="Username" required>
-        <input type="email" name="email" placeholder="Email" required>
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Enter username" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter email" required>
+
+        <label>Password</label>
         <input type="password" name="password"
-               placeholder="Password (minimum 8 characters)"
+               placeholder="Minimum 8 characters"
                minlength="8" required>
-        <button type="submit">Register</button>
+
+        <button type="submit">Create Account</button>
     </form>
-    <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+
+    <p>Already have an account?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
 </div>
 {% endblock %}
